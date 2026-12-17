@@ -86,6 +86,14 @@ h1{margin:.55em 0 .1em;font-family:'Amiri',serif;font-size:clamp(3.6rem,9vw,6.2r
 .strip h3{margin:0 0 4px;font-size:1rem;color:var(--gold2);font-weight:700}
 .strip p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6}
 
+/* what's new */
+.news{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.news div{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:20px 22px}
+.news h3{margin:0 0 7px;font-size:1.02rem;color:var(--gold2);font-weight:700}
+.news h3 span{color:var(--gold);font-size:.82rem;margin-inline-end:6px}
+.news p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.65}
+.news p b{color:#fff;font-weight:700}
+
 /* section heads */
 .sec{padding:66px 0}
 .sec-head{max-width:60ch;margin-bottom:34px}
@@ -161,7 +169,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
   .lede{max-width:none}
   .phone{width:268px;max-width:66vw}
   .phone-back{display:none}
-  .groups,.strip,.privacy,.steps{grid-template-columns:1fr}
+  .groups,.strip,.privacy,.steps,.news{grid-template-columns:1fr}
   .dl{grid-template-columns:1fr;padding:30px 24px;gap:26px}
   .nav-links{display:none}
   .sec{padding:48px 0}
@@ -184,6 +192,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
     <nav class="nav-links" aria-label="أقسام الصفحة">
       <a href="#features">المميزات</a>
       <a href="#screens">الشاشات</a>
+      <a href="#whatsnew">الجديد</a>
       <a href="#install">التثبيت</a>
       <a href="#privacy">الخصوصية</a>
     </nav>
@@ -195,7 +204,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
   <div class="wrap">
     <div class="hero">
       <div>
-        <span class="badge"><i></i> نسخة 4.44 · أندرويد · بدون إنترنت</span>
+        <span class="badge"><i></i> نسخة 4.45 · أندرويد · بدون إنترنت</span>
         <h1>رفيق</h1>
         <p class="lede">قرآن كامل، وتفسير ابن كثير، وأذكار، ومواقيت صلاة، كل ده في تطبيق واحد يعمل من غير إنترنت.</p>
         <p class="sub">مصحف في جيبك بخمسة قرّاء وتلاوة آية بآية، تفسير تحت كل آية، تعلّم معاني الكلمات كلمة كلمة، أذكار وأدعية وتسبيح، ومواقيت وأذان وقبلة. كل ده محفوظ على جهازك: بلا إعلانات، بلا حساب، وبلا جمع بيانات.</p>
@@ -316,7 +325,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
         <figure class="shot"><img src="shot-reciters.webp" alt="اختيار القارئ من قائمة القرّاء الخمسة" width="700" height="1514" decoding="async"><figcaption><b>اختيار القارئ</b>: العفاسي، الحصري، الدوسري، المنشاوي، إسلام صبحي.</figcaption></figure>
         <figure class="shot"><img src="shot-voice.webp" alt="الأوامر الصوتية وتشغيل السور بالصوت" width="700" height="1514" decoding="async"><figcaption><b>أوامر صوتية</b>: تشغّل سورة أو تقرأ آية بصوتك.</figcaption></figure>
         <figure class="shot"><img src="shot-lock-screen.webp" alt="صفحة المصحف على شاشة القفل" width="700" height="1514" decoding="async"><figcaption><b>شاشة القفل</b>: صفحة المصحف على شاشة قفل موبايلك.</figcaption></figure>
-        <figure class="shot"><img src="shot-widgets.webp" alt="ويدجت مواقيت الصلاة بأربع خلفيات مختلفة" width="700" height="1514" decoding="async"><figcaption><b>ويدجت المواقيت</b>: أربع خلفيات: ليلية، نهارية، غروب، وبدون سماء.</figcaption></figure>
+        <figure class="shot"><img src="shot-widgets.webp" alt="ويدجت مواقيت الصلاة بأربع خلفيات مختلفة" width="700" height="1514" decoding="async"><figcaption><b>ويدجت المواقيت</b>: أربع خلفيات، وتلات أشكال: تلقائي، مصغّر، كامل.</figcaption></figure>
         <figure class="shot"><img src="shot-qibla.webp" alt="شاشة القبلة بالبوصلة ومسافة الكعبة" width="700" height="1514" decoding="async"><figcaption><b>القبلة</b>: بوصلة بالدرجات ومسافة الكعبة، وقبلة بالكاميرا كمان.</figcaption></figure>
         <figure class="shot"><img src="shot-tracker.webp" alt="سجل الصلاة الشهري مع مواقيت اليوم" width="700" height="1514" decoding="async"><figcaption><b>سجل الصلاة</b>: علّم كل صلاة في وقتها، وشوف شهرك كامل.</figcaption></figure>
         <figure class="shot"><img src="shot-ruqya.webp" alt="الرقية الشرعية للصباح والمساء والنوم" width="700" height="1514" decoding="async"><figcaption><b>الرقية الشرعية</b>: رقية الصباح والمساء والنوم، جوه التطبيق.</figcaption></figure>
@@ -326,23 +335,52 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
     </div>
   </section>
 
+  <section class="sec" id="whatsnew">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">الجديد</p>
+        <h2>إيه اللي اتغيّر في 4.45</h2>
+        <p>النسخة دي أغلبها إصلاحات في التذكيرات والودجت.</p>
+      </div>
+
+      <div class="news">
+        <div>
+          <h3><span>١</span>تذكير صيام الاثنين والخميس</h3>
+          <p>قبل كده كان بيطلع كل يوم. دلوقتي بيجيبلك يوم الأحد ٩ مساءً «بكرة الاثنين صيام»، والأربع ٩ مساءً «بكرة الخميس صيام»، وتذكير سحور نص ساعة قبل الفجر يوم الاثنين والخميس بس. وبيتخطّى العيد وأيام التشريق.</p>
+        </div>
+        <div>
+          <h3><span>٢</span>تذكير السحور في رمضان بس</h3>
+          <p>تذكير السحور بقى شغال في رمضان بس، مش طول السنة.</p>
+        </div>
+        <div>
+          <h3><span>٣</span>إصلاح الودجت</h3>
+          <p>رسالة «Can't load widget» كانت جاية من عنصر مش مسموح في تخطيط الودجت. التخطيط اتظبط كله، وآية اليوم بقت بتيجي من الكاش وبتتحسب في الخلفية، والودجت بيعرض حالة واضحة بدل ما يقع لو المواقيت لسه مش جاهزة.</p>
+        </div>
+        <div>
+          <h3><span>٤</span>شكل الودجت</h3>
+          <p>زيادة على الأربع خلفيات، بقى فيه <b>تلقائي</b> و<b>مصغّر</b> و<b>كامل</b>، وبتتطبّق على الودجت اللي على شاشتك على طول.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="download">
     <div class="wrap">
       <div class="dl">
         <div>
           <p class="kicker">التحميل</p>
-          <h2>نزّل رفيق 4.44</h2>
+          <h2>نزّل رفيق 4.45</h2>
           <p>التطبيق ملف APK لأندرويد، مش على Google Play. نزّله وثبّته على موبايلك في دقيقة.</p>
           <div class="cta">
-            <a class="btn btn-gold btn-lg" href="https://gofile.io/d/S4tLFvD7" target="_blank" rel="noopener">تحميل من GoFile</a>
+            <a class="btn btn-gold btn-lg" href="https://gofile.io/d/wdF3VBIe" target="_blank" rel="noopener">تحميل من GoFile</a>
             <a class="btn btn-ghost btn-lg" href="#install">خطوات التثبيت</a>
           </div>
           <p class="note">الرابط بيوّدي على صفحة تحميل على GoFile. لو الصفحة مش فاتحة، جرّب من متصفح تاني أو افتحها على الكمبيوتر.</p>
         </div>
         <div class="file">
           <span><b>الملف:</b></span>
-          <code>rafiq-4.44-vc368.apk</code>
-          <span><b>الإصدار:</b> 4.44</span>
+          <code>rafiq-4.45-vc369.apk</code>
+          <span><b>الإصدار:</b> 4.45</span>
           <span><b>الحجم:</b> ٤٥٫٥ ميجا</span>
           <span><b>النظام:</b> أندرويد</span>
           <span><b>اللغة:</b> عربي (واجهة من اليمين لليسار)</span>
@@ -361,7 +399,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
       </div>
 
       <div class="steps">
-        <div class="step"><h3>نزّل الملف</h3><p>اضغط زر التحميل، واستنى الملف <code style="font-family:ui-monospace,monospace;direction:ltr;display:inline-block">rafiq-4.44-vc368.apk</code> ينزل على موبايلك.</p></div>
+        <div class="step"><h3>نزّل الملف</h3><p>اضغط زر التحميل، واستنى الملف <code style="font-family:ui-monospace,monospace;direction:ltr;display:inline-block">rafiq-4.45-vc369.apk</code> ينزل على موبايلك.</p></div>
         <div class="step"><h3>افتح الملف</h3><p>من الإشعار اللي بيظهر فوق، أو من مجلد «التنزيلات» في مدير الملفات.</p></div>
         <div class="step"><h3>اسمح بالتثبيت</h3><p>لو ظهر تحذير «التثبيت من مصادر غير معروفة»، اضغط «الإعدادات» واسمح للمتصفح أو مدير الملفات بالتثبيت، وبعدين ارجع.</p></div>
         <div class="step"><h3>ثبّت وافتح</h3><p>اضغط «تثبيت»، وبعد ما يخلص اضغط «فتح». أول مرة التطبيق بيسألك اسمك والأذونات.</p></div>
@@ -408,7 +446,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b1f1a"/><g fill="none" stroke="#d9b874" stroke-width="2.6"><rect x="20" y="20" width="24" height="24"/><rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)"/></g></svg>
       رفيق
     </a>
-    <span>تطبيق قرآن وأذكار ومواقيت صلاة · نسخة 4.44</span>
+    <span>تطبيق قرآن وأذكار ومواقيت صلاة · نسخة 4.45</span>
     <span><a href="#download">تحميل</a> · <a href="#install">التثبيت</a> · <a href="#privacy">الخصوصية</a></span>
   </div>
 </footer>
