@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفيق | قرآن وأذكار ومواقيت صلاة بدون إنترنت</title>
+<meta name="description" content="رفيق: تطبيق أندرويد للمصحف كاملًا بخمسة قرّاء، تفسير ابن كثير، تعلّم الكلمة كلمة، أذكار وأدعية، مواقيت صلاة وأذان وقبلة، يعمل بدون إنترنت، بلا إعلانات وبلا جمع بيانات.">
+<meta name="theme-color" content="#071310">
+<meta property="og:type" content="website">
+<meta property="og:title" content="رفيق | قرآن وأذكار ومواقيت صلاة بدون إنترنت">
+<meta property="og:description" content="مصحف كامل بخمسة قرّاء، تفسير ابن كثير، أذكار ومواقيت صلاة وأذان، كل ده على جهازك بدون إنترنت.">
+<meta property="og:image" content="https://a7medfouad737-max.github.io/rafiq/shot-home-adhkar.webp">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f1a'/%3E%3Cg fill='none' stroke='%23d9b874' stroke-width='3'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Tajawal';src:url('tajawal-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('tajawal-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Amiri';src:url('amiri-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --bg:#071310;--panel:rgba(255,255,255,.035);--panel2:rgba(255,255,255,.055);
+  --line:rgba(217,184,116,.16);--line2:rgba(255,255,255,.08);
+  --gold:#d9b874;--gold2:#f2e2bd;--emerald:#1f9d7a;--emerald2:#27c095;
+  --text:#f1ece1;--muted:#9fada6;--max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:
+    radial-gradient(1100px 620px at 82% -12%, #11403a 0%, rgba(17,64,58,0) 62%),
+    radial-gradient(820px 480px at 4% 6%, #0c2b28 0%, rgba(12,43,40,0) 58%),
+    var(--bg);
+  color:var(--text);font-family:'Tajawal','Segoe UI',Tahoma,system-ui,sans-serif;
+  font-size:17px;line-height:1.75;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Cg fill='none' stroke='%23d9b874' stroke-width='1'%3E%3Crect x='28' y='28' width='28' height='28'/%3E%3Crect x='28' y='28' width='28' height='28' transform='rotate(45 42 42)'/%3E%3C/g%3E%3C/svg%3E");
+}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px;position:relative;z-index:1}
+section{position:relative;z-index:1}
+
+/* header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,19,16,.72);border-bottom:1px solid var(--line2)}
+.nav{display:flex;align-items:center;gap:18px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:.2px}
+.brand svg{width:34px;height:34px;flex:none}
+.nav-links{display:flex;gap:26px;margin-inline-start:auto;font-size:.97rem;color:var(--muted)}
+.nav-links a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;font-weight:700;font-size:.98rem;padding:.72rem 1.35rem;border:1px solid transparent;transition:transform .15s ease,box-shadow .2s ease,background .2s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(160deg,#e6cd93,#c9a45c);color:#231a08;box-shadow:0 10px 30px -12px rgba(217,184,116,.7)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn-lg{padding:.95rem 1.9rem;font-size:1.06rem}
+.nav .btn{padding:.6rem 1.15rem;font-size:.92rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 40px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.83rem;color:var(--gold2);border:1px solid var(--line);background:rgba(217,184,116,.07);border-radius:999px;padding:.35rem .85rem;letter-spacing:.2px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--emerald2);box-shadow:0 0 10px var(--emerald2);display:inline-block}
+h1{margin:.55em 0 .1em;font-family:'Amiri',serif;font-size:clamp(3.6rem,9vw,6.2rem);line-height:1.02;font-weight:700;
+   background:linear-gradient(180deg,#fbf3df 0%,#d9b874 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(1.12rem,2.2vw,1.42rem);line-height:1.65;color:#e9e3d6;margin:.2rem 0 .9rem;max-width:34ch}
+.sub{color:var(--muted);font-size:1rem;max-width:44ch;margin:0 0 1.7rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:1.35rem;color:var(--muted);font-size:.88rem}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta svg{width:15px;height:15px;stroke:var(--emerald2);fill:none;stroke-width:2;flex:none}
+
+.visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:460px}
+.glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(39,192,149,.28),rgba(39,192,149,0) 68%);filter:blur(6px)}
+.phone{position:relative;width:292px;max-width:68vw;border-radius:40px;padding:9px;background:linear-gradient(160deg,#33463f,#0c1512 55%);
+  box-shadow:0 40px 90px -34px rgba(0,0,0,.95),inset 0 0 0 1px rgba(217,184,116,.22);z-index:2}
+.phone img{display:block;width:100%;height:auto;border-radius:32px}
+.phone-back{position:absolute;width:232px;max-width:54vw;left:0;bottom:6px;transform:rotate(-7deg);opacity:.92;z-index:1;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(217,184,116,.14)}
+.phone-back img{border-radius:30px}
+
+/* trust strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 8px}
+.strip div{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:18px 20px}
+.strip h3{margin:0 0 4px;font-size:1rem;color:var(--gold2);font-weight:700}
+.strip p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6}
+
+/* section heads */
+.sec{padding:66px 0}
+.sec-head{max-width:60ch;margin-bottom:34px}
+.kicker{color:var(--gold);font-size:.86rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 .5rem;font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.25;margin:0 0 .6rem;font-weight:700}
+.sec-head p{color:var(--muted);margin:0}
+
+/* features */
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.group{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line2);border-radius:22px;padding:26px 26px 22px}
+.group-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.group-head .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(217,184,116,.1);border:1px solid var(--line);flex:none}
+.group-head .ico svg{width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.group h3{margin:0;font-size:1.16rem;font-weight:700}
+.group ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.group li{position:relative;padding-inline-start:20px;color:#dcd8cc;font-size:.97rem;line-height:1.6}
+.group li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);border-radius:1px;opacity:.85}
+.group li b{color:#fff;font-weight:700}
+.group li small{color:var(--muted);font-size:.85rem}
+
+/* screens */
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shot{margin:0;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid var(--line2);cursor:zoom-in;transition:transform .2s ease,border-color .2s ease}
+.shot:hover{transform:translateY(-3px);border-color:var(--line)}
+.shot img{display:block;width:100%;aspect-ratio:1170/2532;object-fit:cover}
+.shot figcaption{padding:12px 16px 15px;font-size:.92rem;color:var(--muted);line-height:1.5}
+.shot figcaption b{display:block;color:var(--gold2);font-size:.98rem;margin-bottom:2px;font-weight:700}
+
+/* download */
+.dl{background:
+   radial-gradient(700px 320px at 12% 0%, rgba(39,192,149,.16), rgba(39,192,149,0) 70%),
+   linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--line);border-radius:28px;padding:44px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.dl h2{margin-top:0}
+.dl p{color:var(--muted);margin:0 0 1.4rem;max-width:46ch}
+.file{background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;font-size:.9rem;display:grid;gap:6px;color:var(--muted)}
+.file code{color:var(--gold2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;direction:ltr;display:block;text-align:left}
+.file span b{color:#e9e3d6;font-weight:500}
+.note{font-size:.83rem;color:#8c9a93;margin-top:1rem;line-height:1.6}
+
+/* install */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;counter-reset:s}
+.step{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:20px 22px 18px;counter-increment:s}
+.step::before{content:counter(s);position:absolute;inset-inline-start:18px;top:-15px;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;font-size:.92rem;font-weight:700;color:#231a08;background:linear-gradient(160deg,#e6cd93,#c9a45c)}
+.step h3{margin:6px 0 6px;font-size:1.02rem;font-weight:700;color:#f6f1e6}
+.step p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.65}
+.tip{margin-top:16px;border-inline-start:3px solid var(--emerald);background:rgba(31,157,122,.09);border-radius:0 14px 14px 0;padding:16px 20px;font-size:.94rem;color:#dfe7e2}
+.tip b{color:#fff}
+
+/* privacy */
+.privacy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:24px}
+.pcard svg{width:26px;height:26px;stroke:var(--emerald2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.pcard h3{margin:0 0 6px;font-size:1.05rem}
+.pcard p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.6}
+
+footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;color:var(--muted);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.foot .brand{font-size:1rem}
+.foot .brand svg{width:26px;height:26px}
+.foot a:hover{color:var(--gold2)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(3,9,8,.93);display:none;place-items:center;z-index:100;padding:24px}
+.lb.on{display:grid}
+.lb img{max-height:92vh;max-width:min(520px,92vw);border-radius:20px;box-shadow:0 40px 90px -30px #000}
+.lb button{position:absolute;top:18px;inset-inline-end:22px;background:rgba(255,255,255,.1);border:1px solid var(--line2);color:#fff;width:42px;height:42px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:26px;padding:34px 0 10px}
+  .visual{min-height:0;order:2;margin-top:6px}
+  .lede{max-width:none}
+  .phone{width:268px;max-width:66vw}
+  .phone-back{display:none}
+  .groups,.strip,.privacy,.steps{grid-template-columns:1fr}
+  .dl{grid-template-columns:1fr;padding:30px 24px;gap:26px}
+  .nav-links{display:none}
+  .sec{padding:48px 0}
+  .screens{grid-template-columns:1fr 1fr;gap:12px}
+  .shot figcaption{padding:9px 11px 12px;font-size:.8rem;line-height:1.45}
+  .shot figcaption b{font-size:.86rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="رفيق، الصفحة الرئيسية">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b1f1a"/><g fill="none" stroke="#d9b874" stroke-width="2.6"><rect x="20" y="20" width="24" height="24"/><rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)"/></g></svg>
+      رفيق
+    </a>
+    <nav class="nav-links" aria-label="أقسام الصفحة">
+      <a href="#features">المميزات</a>
+      <a href="#screens">الشاشات</a>
+      <a href="#install">التثبيت</a>
+      <a href="#privacy">الخصوصية</a>
+    </nav>
+    <a class="btn btn-gold" href="#download">تحميل التطبيق</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="badge"><i></i> نسخة 4.42 · أندرويد · بدون إنترنت</span>
+        <h1>رفيق</h1>
+        <p class="lede">قرآن كامل، وتفسير ابن كثير، وأذكار، ومواقيت صلاة، كل ده في تطبيق واحد يعمل من غير إنترنت.</p>
+        <p class="sub">مصحف في جيبك بخمسة قرّاء وتلاوة آية بآية، تفسير تحت كل آية، تعلّم معاني الكلمات كلمة كلمة، أذكار وأدعية وتسبيح، ومواقيت وأذان وقبلة. كل ده محفوظ على جهازك: بلا إعلانات، بلا حساب، وبلا جمع بيانات.</p>
+        <div class="cta">
+          <a class="btn btn-gold btn-lg" href="#download">حمّل التطبيق (APK)</a>
+          <a class="btn btn-ghost btn-lg" href="#screens">شوف الشاشات</a>
+        </div>
+        <div class="meta">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ٥ قرّاء</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> تفسير ابن كثير</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ٤ خطوط عربية</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> يشتغل بدون نت</span>
+        </div>
+      </div>
+
+      <div class="visual">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="phone phone-back" aria-hidden="true"><img src="shot-quran-reader.webp" alt="" width="700" height="1514" decoding="async"></div>
+        <div class="phone"><img src="shot-home-adhkar.webp" alt="الشاشة الرئيسية في تطبيق رفيق: أذكار تحصين البيت والصباح والمساء" width="700" height="1514" decoding="async" fetchpriority="high"></div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div><h3>يعمل بدون إنترنت</h3><p>المصحف والتفسير والأذكار والمواقيت كلها على جهازك، من غير ما تحتاج اتصال.</p></div>
+      <div><h3>بلا إعلانات ولا تتبّع</h3><p>مفيش حساب ومفيش أي بيانات بتتجمّع أو بتتبعت.</p></div>
+      <div><h3>صوت على قناة المنبه</h3><p>الأذان والتذكيرات بتشتغل حتى لو الموبايل على الصامت.</p></div>
+    </div>
+  </div>
+
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">المميزات</p>
+        <h2>كل اللي محتاجه في يومك، في مكان واحد</h2>
+        <p>من المصحف والتفسير للتعلّم والأذكار والمواقيت، مرتب ومن غير زحمة.</p>
+      </div>
+
+      <div class="groups">
+        <article class="group">
+          <div class="group-head">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5V21h15"/><path d="M9 7h6"/></svg></span>
+            <h3>المصحف والقرآن</h3>
+          </div>
+          <ul>
+            <li><b>المصحف كاملًا</b>: ٦٠٤ صفحات بترتيب مصحف المدينة وتنسيقه.</li>
+            <li><b>خمسة قرّاء</b>: العفاسي، الحصري، الدوسري، المنشاوي، إسلام صبحي.</li>
+            <li><b>تلاوة آية بآية</b> مع تلوين التجويد، بدون سكتة بين الآيات.</li>
+            <li><b>تفسير ابن كثير</b> تحت كل آية، جوه المصحف.</li>
+            <li><b>أربعة خطوط عربية</b>: المدينة، نسخ، ثلث، كوفي.</li>
+            <li><b>بحث في القرآن</b> للوصول السريع لآية أو كلمة.</li>
+          </ul>
+        </article>
+
+        <article class="group">
+          <div class="group-head">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M7 10.5V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-5.5"/></svg></span>
+            <h3>التعلّم والتدبّر</h3>
+          </div>
+          <ul>
+            <li><b>تعلّم الكلمة كلمة</b>: معنى كل كلمة في الآية، واحدة واحدة.</li>
+            <li><b>تفسير مبسّط للآية</b> جنب معاني الكلمات.</li>
+            <li><b>مشاركة الآية كصورة</b> أو ستوري، بخلفيات وخطوط وأحجام تختارها.</li>
+            <li><b>إذاعة قرآنية</b> متصلة تشتغل زي الراديو. <small>(تحتاج إنترنت)</small></li>
+          </ul>
+        </article>
+
+        <article class="group">
+          <div class="group-head">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3"/><path d="M5.5 12a6.5 6.5 0 0 1 13 0"/><path d="M3 12h18"/><path d="M6 19h12"/><path d="M12 12v7"/></svg></span>
+            <h3>الصلاة والذكر</h3>
+          </div>
+          <ul>
+            <li><b>مواقيت الصلاة</b> بتتحسب على جهازك حسب موقعك.</li>
+            <li><b>أذان بأصوات مختارة</b>، ولكل صلاة مؤذنها.</li>
+            <li><b>أذكار وأدعية</b>: الصباح والمساء، تحصين البيت، السفر، الاستيقاظ.</li>
+            <li><b>تذكيرات</b>: السنن والرواتب، آية الصبح، والأذكار.</li>
+            <li><b>القبلة</b> بالكاميرا، و<b>سبحة</b> للتسبيح.</li>
+          </ul>
+        </article>
+
+        <article class="group">
+          <div class="group-head">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/><path d="M9 7h6"/></svg></span>
+            <h3>أدوات تفرق معاك</h3>
+          </div>
+          <ul>
+            <li><b>شاشة مقفولة</b>: صفحة المصحف على شاشة القفل، تفتحها وتقرأ.</li>
+            <li><b>أوامر صوتية</b>: «شغّل سورة الملك» أو «اقرأ آية الكرسي».</li>
+            <li><b>إشعار دائم</b> بالصلاة القادمة والوقت الباقي والتاريخ الهجري.</li>
+            <li><b>نسخة احتياطية</b> لإعداداتك كملف، تسترجعها في أي وقت.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">الشاشات</p>
+        <h2>شكل التطبيق من جوّه</h2>
+        <p>صور حقيقية من التطبيق، اضغط على أي صورة تكبّرها.</p>
+      </div>
+
+      <div class="screens" id="gallery">
+        <figure class="shot"><img src="shot-home-adhkar.webp" alt="شاشة الأذكار: تحصين البيت وجدول دروس البيت والذكر" width="700" height="1514" decoding="async"><figcaption><b>أذكار البيت</b> وردك اليومي مرتب: الصباح والمساء، الاستيقاظ، السفر، والمسجد.</figcaption></figure>
+        <figure class="shot"><img src="shot-quran-reader.webp" alt="شاشة القراءة في المصحف مع أدوات الخط والتلاوة والتفسير والحفظ" width="700" height="1514" decoding="async"><figcaption><b>المصحف</b> بأدواته: الخط، التلاوة، التفسير، الحفظ، والأذكار.</figcaption></figure>
+        <figure class="shot"><img src="shot-ayah-medina.webp" alt="صورة آية بخط المدينة على ورق المصحف" width="700" height="1514" decoding="async"><figcaption><b>آية كصورة</b> بخط المدينة وشكل ورق المصحف.</figcaption></figure>
+        <figure class="shot"><img src="shot-ayah-story.webp" alt="مشاركة الآية كستوري مع خلفيات وخطوط وأحجام" width="700" height="1514" decoding="async"><figcaption><b>ستوري</b> بخلفيات وخطوط وأحجام، جاهزة للمشاركة.</figcaption></figure>
+        <figure class="shot"><img src="shot-tafsir.webp" alt="تفسير ابن كثير تحت الآية" width="700" height="1514" decoding="async"><figcaption><b>تفسير ابن كثير</b> تحت الآية، من غير ما تسيب المصحف.</figcaption></figure>
+        <figure class="shot"><img src="shot-word-by-word.webp" alt="تعليم معاني الكلمات كلمة كلمة مع تفسير الآية" width="700" height="1514" decoding="async"><figcaption><b>رفيق يعلّمك</b> معاني الكلمات كلمة كلمة، وتفسير الآية.</figcaption></figure>
+        <figure class="shot"><img src="shot-reciters.webp" alt="اختيار القارئ من قائمة القرّاء الخمسة" width="700" height="1514" decoding="async"><figcaption><b>اختيار القارئ</b>: العفاسي، الحصري، الدوسري، المنشاوي، إسلام صبحي.</figcaption></figure>
+        <figure class="shot"><img src="shot-voice.webp" alt="الأوامر الصوتية وتشغيل السور بالصوت" width="700" height="1514" decoding="async"><figcaption><b>أوامر صوتية</b>: تشغّل سورة أو تقرأ آية بصوتك.</figcaption></figure>
+        <figure class="shot"><img src="shot-lock-screen.webp" alt="صفحة المصحف على شاشة القفل" width="700" height="1514" decoding="async"><figcaption><b>شاشة القفل</b>: صفحة المصحف على شاشة قفل موبايلك.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="download">
+    <div class="wrap">
+      <div class="dl">
+        <div>
+          <p class="kicker">التحميل</p>
+          <h2>نزّل رفيق 4.42</h2>
+          <p>التطبيق ملف APK لأندرويد، مش على Google Play. نزّله وثبّته على موبايلك في دقيقة.</p>
+          <div class="cta">
+            <a class="btn btn-gold btn-lg" href="https://gofile.io/d/vnL4BU7N" target="_blank" rel="noopener">تحميل من GoFile</a>
+            <a class="btn btn-ghost btn-lg" href="#install">خطوات التثبيت</a>
+          </div>
+          <p class="note">الرابط بيوّدي على صفحة تحميل على GoFile. لو الصفحة مش فاتحة، جرّب من متصفح تاني أو افتحها على الكمبيوتر.</p>
+        </div>
+        <div class="file">
+          <span><b>الملف:</b></span>
+          <code>rafiq-4.42-vc366.apk</code>
+          <span><b>الإصدار:</b> 4.42</span>
+          <span><b>النظام:</b> أندرويد</span>
+          <span><b>اللغة:</b> عربي (واجهة من اليمين لليسار)</span>
+          <span><b>النت:</b> مش مطلوب للاستخدام الأساسي</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">التثبيت</p>
+        <h2>إزاي تثبّته على أندرويد</h2>
+        <p>لأن التطبيق مش على Play Store، أندرويد بيطلب منك إذن التثبيت من مصدر غير معروف، دي خطوة عادية.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step"><h3>نزّل الملف</h3><p>اضغط زر التحميل، واستنى الملف <code style="font-family:ui-monospace,monospace;direction:ltr;display:inline-block">rafiq-4.42-vc366.apk</code> ينزل على موبايلك.</p></div>
+        <div class="step"><h3>افتح الملف</h3><p>من الإشعار اللي بيظهر فوق، أو من مجلد «التنزيلات» في مدير الملفات.</p></div>
+        <div class="step"><h3>اسمح بالتثبيت</h3><p>لو ظهر تحذير «التثبيت من مصادر غير معروفة»، اضغط «الإعدادات» واسمح للمتصفح أو مدير الملفات بالتثبيت، وبعدين ارجع.</p></div>
+        <div class="step"><h3>ثبّت وافتح</h3><p>اضغط «تثبيت»، وبعد ما يخلص اضغط «فتح». أول مرة التطبيق بيسألك اسمك والأذونات.</p></div>
+        <div class="step"><h3>خلّي الأذان يشتغل</h3><p>في الإعدادات، فعّل «التشغيل التلقائي» وخلّي البطارية «بلا قيود» لتطبيق رفيق، عشان الأذان والتذكيرات تشتغل والموبايل مقفول.</p></div>
+        <div class="step"><h3>اختار المؤذن والقرّاء</h3><p>من إعدادات الصوت اختار مؤذن كل صلاة، ومن المصحف اختار القارئ والخط اللي يريحك.</p></div>
+      </div>
+
+      <p class="tip"><b>ملاحظة لأجهزة شاومي (MIUI):</b> التشغيل التلقائي وقفل البطارية هما أهم حاجتين عشان الأذان يشتغل في وقته. لو الأذان مش بيشتغل والموبايل مقفول، راجعهم الأول.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">الخصوصية</p>
+        <h2>بياناتك على جهازك وبس</h2>
+        <p>مفيش حساب، مفيش إعلانات، ومفيش أي حاجة بتتجمّع أو بتتبعت.</p>
+      </div>
+      <div class="privacy">
+        <div class="pcard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <h3>بدون حساب</h3>
+          <p>مش محتاج تسجّل ولا تدخل إيميل. تفتح التطبيق وتستخدمه.</p>
+        </div>
+        <div class="pcard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M4 4l16 16"/></svg>
+          <h3>بدون تتبّع</h3>
+          <p>مفيش أدوات تحليل ولا إعلانات ولا مكتبات بتتبع استخدامك.</p>
+        </div>
+        <div class="pcard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M7 8h10"/><path d="M5 8v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8"/></svg>
+          <h3>بياناتك مش بتطلع من موبايلك</h3>
+          <p>المواقيت بتتحسب على الجهاز، والأذكار والمصحف محفوظين جوه التطبيق.</p>
+        </div>
+      </div>
+      <p class="tip" style="margin-top:20px"><b>حاجة واحدة محتاجة إنترنت:</b> الإذاعة القرآنية المباشرة، وتحميل صوت التلاوة أول مرة. بعد كده الاستخدام العادي كله بيشتغل بدون اتصال.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b1f1a"/><g fill="none" stroke="#d9b874" stroke-width="2.6"><rect x="20" y="20" width="24" height="24"/><rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)"/></g></svg>
+      رفيق
+    </a>
+    <span>تطبيق قرآن وأذكار ومواقيت صلاة · نسخة 4.42</span>
+    <span><a href="#download">تحميل</a> · <a href="#install">التثبيت</a> · <a href="#privacy">الخصوصية</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="صورة مكبّرة">
+  <button type="button" id="lbclose" aria-label="إغلاق">×</button>
+  <img id="lbimg" alt="">
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+  document.getElementById('gallery').addEventListener('click',function(e){
+    var f=e.target.closest('.shot'); if(!f)return;
+    var im=f.querySelector('img');
+    lbimg.src=im.src; lbimg.alt=im.alt; lb.classList.add('on');
+    document.body.style.overflow='hidden';
+  });
+  function close(){lb.classList.remove('on');document.body.style.overflow='';}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.id==='lbclose')close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body>
+</html>
