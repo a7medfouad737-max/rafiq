@@ -107,7 +107,7 @@ h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.25;margin:0 0 .6rem;font-wei
 .group li small{color:var(--muted);font-size:.85rem}
 
 /* screens */
-.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .shot{margin:0;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid var(--line2);cursor:zoom-in;transition:transform .2s ease,border-color .2s ease}
 .shot:hover{transform:translateY(-3px);border-color:var(--line)}
 .shot img{display:block;width:100%;aspect-ratio:1170/2532;object-fit:cover}
@@ -195,7 +195,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
   <div class="wrap">
     <div class="hero">
       <div>
-        <span class="badge"><i></i> نسخة 4.42 · أندرويد · بدون إنترنت</span>
+        <span class="badge"><i></i> نسخة 4.44 · أندرويد · بدون إنترنت</span>
         <h1>رفيق</h1>
         <p class="lede">قرآن كامل، وتفسير ابن كثير، وأذكار، ومواقيت صلاة، كل ده في تطبيق واحد يعمل من غير إنترنت.</p>
         <p class="sub">مصحف في جيبك بخمسة قرّاء وتلاوة آية بآية، تفسير تحت كل آية، تعلّم معاني الكلمات كلمة كلمة، أذكار وأدعية وتسبيح، ومواقيت وأذان وقبلة. كل ده محفوظ على جهازك: بلا إعلانات، بلا حساب، وبلا جمع بيانات.</p>
@@ -258,6 +258,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
             <li><b>تعلّم الكلمة كلمة</b>: معنى كل كلمة في الآية، واحدة واحدة.</li>
             <li><b>تفسير مبسّط للآية</b> جنب معاني الكلمات.</li>
             <li><b>مشاركة الآية كصورة</b> أو ستوري، بخلفيات وخطوط وأحجام تختارها.</li>
+            <li><b>أحكام التجويد</b> مبسّطة جنب المصحف.</li>
             <li><b>إذاعة قرآنية</b> متصلة تشتغل زي الراديو. <small>(تحتاج إنترنت)</small></li>
           </ul>
         </article>
@@ -273,6 +274,9 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
             <li><b>أذكار وأدعية</b>: الصباح والمساء، تحصين البيت، السفر، الاستيقاظ.</li>
             <li><b>تذكيرات</b>: السنن والرواتب، آية الصبح، والأذكار.</li>
             <li><b>القبلة</b> بالكاميرا، و<b>سبحة</b> للتسبيح.</li>
+            <li><b>ويدجت مواقيت</b> بأربع خلفيات: ليلية، نهارية، غروب، وبدون سماء.</li>
+            <li><b>٨ طرق لحساب المواقيت</b>، واختيار المدينة يدويًا لو الموقع مش مظبوط.</li>
+            <li><b>صلاة الضحى</b> بوقتها في سجل الصلاة، و<b>فضل الذكر</b> جنب كل ذكر.</li>
           </ul>
         </article>
 
@@ -283,7 +287,9 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
           </div>
           <ul>
             <li><b>شاشة مقفولة</b>: صفحة المصحف على شاشة القفل، تفتحها وتقرأ.</li>
-            <li><b>أوامر صوتية</b>: «شغّل سورة الملك» أو «اقرأ آية الكرسي».</li>
+            <li><b>مساعد صوتي مستمر</b>: «شغّل سورة الملك» أو «اقرأ آية الكرسي»، ويسمعك حتى والشاشة مطفأة.</li>
+            <li><b>الرقية الشرعية</b>: رقية الصباح والمساء والنوم، بالقرآن.</li>
+            <li><b>إمساكية رمضان</b>: ٣٠ يوم بمواقيت الإمساك والإفطار.</li>
             <li><b>إشعار دائم</b> بالصلاة القادمة والوقت الباقي والتاريخ الهجري.</li>
             <li><b>نسخة احتياطية</b> لإعداداتك كملف، تسترجعها في أي وقت.</li>
           </ul>
@@ -310,6 +316,12 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
         <figure class="shot"><img src="shot-reciters.webp" alt="اختيار القارئ من قائمة القرّاء الخمسة" width="700" height="1514" decoding="async"><figcaption><b>اختيار القارئ</b>: العفاسي، الحصري، الدوسري، المنشاوي، إسلام صبحي.</figcaption></figure>
         <figure class="shot"><img src="shot-voice.webp" alt="الأوامر الصوتية وتشغيل السور بالصوت" width="700" height="1514" decoding="async"><figcaption><b>أوامر صوتية</b>: تشغّل سورة أو تقرأ آية بصوتك.</figcaption></figure>
         <figure class="shot"><img src="shot-lock-screen.webp" alt="صفحة المصحف على شاشة القفل" width="700" height="1514" decoding="async"><figcaption><b>شاشة القفل</b>: صفحة المصحف على شاشة قفل موبايلك.</figcaption></figure>
+        <figure class="shot"><img src="shot-widgets.webp" alt="ويدجت مواقيت الصلاة بأربع خلفيات مختلفة" width="700" height="1514" decoding="async"><figcaption><b>ويدجت المواقيت</b>: أربع خلفيات: ليلية، نهارية، غروب، وبدون سماء.</figcaption></figure>
+        <figure class="shot"><img src="shot-qibla.webp" alt="شاشة القبلة بالبوصلة ومسافة الكعبة" width="700" height="1514" decoding="async"><figcaption><b>القبلة</b>: بوصلة بالدرجات ومسافة الكعبة، وقبلة بالكاميرا كمان.</figcaption></figure>
+        <figure class="shot"><img src="shot-tracker.webp" alt="سجل الصلاة الشهري مع مواقيت اليوم" width="700" height="1514" decoding="async"><figcaption><b>سجل الصلاة</b>: علّم كل صلاة في وقتها، وشوف شهرك كامل.</figcaption></figure>
+        <figure class="shot"><img src="shot-ruqya.webp" alt="الرقية الشرعية للصباح والمساء والنوم" width="700" height="1514" decoding="async"><figcaption><b>الرقية الشرعية</b>: رقية الصباح والمساء والنوم، جوه التطبيق.</figcaption></figure>
+        <figure class="shot"><img src="shot-imsak.webp" alt="إمساكية رمضان بمواقيت الإمساك والإفطار لثلاثين يومًا" width="700" height="1514" decoding="async"><figcaption><b>إمساكية رمضان</b>: ٣٠ يوم بالإمساك والإفطار والصلاة.</figcaption></figure>
+        <figure class="shot"><img src="shot-all-features.webp" alt="شاشة كل الميزات وفيها أيقونات أدوات التطبيق" width="700" height="1514" decoding="async"><figcaption><b>كل الميزات</b>: كل أدوات التطبيق على شاشة واحدة.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -319,18 +331,19 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
       <div class="dl">
         <div>
           <p class="kicker">التحميل</p>
-          <h2>نزّل رفيق 4.42</h2>
+          <h2>نزّل رفيق 4.44</h2>
           <p>التطبيق ملف APK لأندرويد، مش على Google Play. نزّله وثبّته على موبايلك في دقيقة.</p>
           <div class="cta">
-            <a class="btn btn-gold btn-lg" href="https://gofile.io/d/vnL4BU7N" target="_blank" rel="noopener">تحميل من GoFile</a>
+            <a class="btn btn-gold btn-lg" href="https://gofile.io/d/S4tLFvD7" target="_blank" rel="noopener">تحميل من GoFile</a>
             <a class="btn btn-ghost btn-lg" href="#install">خطوات التثبيت</a>
           </div>
           <p class="note">الرابط بيوّدي على صفحة تحميل على GoFile. لو الصفحة مش فاتحة، جرّب من متصفح تاني أو افتحها على الكمبيوتر.</p>
         </div>
         <div class="file">
           <span><b>الملف:</b></span>
-          <code>rafiq-4.42-vc366.apk</code>
-          <span><b>الإصدار:</b> 4.42</span>
+          <code>rafiq-4.44-vc368.apk</code>
+          <span><b>الإصدار:</b> 4.44</span>
+          <span><b>الحجم:</b> ٤٥٫٥ ميجا</span>
           <span><b>النظام:</b> أندرويد</span>
           <span><b>اللغة:</b> عربي (واجهة من اليمين لليسار)</span>
           <span><b>النت:</b> مش مطلوب للاستخدام الأساسي</span>
@@ -348,7 +361,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
       </div>
 
       <div class="steps">
-        <div class="step"><h3>نزّل الملف</h3><p>اضغط زر التحميل، واستنى الملف <code style="font-family:ui-monospace,monospace;direction:ltr;display:inline-block">rafiq-4.42-vc366.apk</code> ينزل على موبايلك.</p></div>
+        <div class="step"><h3>نزّل الملف</h3><p>اضغط زر التحميل، واستنى الملف <code style="font-family:ui-monospace,monospace;direction:ltr;display:inline-block">rafiq-4.44-vc368.apk</code> ينزل على موبايلك.</p></div>
         <div class="step"><h3>افتح الملف</h3><p>من الإشعار اللي بيظهر فوق، أو من مجلد «التنزيلات» في مدير الملفات.</p></div>
         <div class="step"><h3>اسمح بالتثبيت</h3><p>لو ظهر تحذير «التثبيت من مصادر غير معروفة»، اضغط «الإعدادات» واسمح للمتصفح أو مدير الملفات بالتثبيت، وبعدين ارجع.</p></div>
         <div class="step"><h3>ثبّت وافتح</h3><p>اضغط «تثبيت»، وبعد ما يخلص اضغط «فتح». أول مرة التطبيق بيسألك اسمك والأذونات.</p></div>
@@ -395,7 +408,7 @@ footer{border-top:1px solid var(--line2);margin-top:30px;padding:34px 0 46px;col
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b1f1a"/><g fill="none" stroke="#d9b874" stroke-width="2.6"><rect x="20" y="20" width="24" height="24"/><rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)"/></g></svg>
       رفيق
     </a>
-    <span>تطبيق قرآن وأذكار ومواقيت صلاة · نسخة 4.42</span>
+    <span>تطبيق قرآن وأذكار ومواقيت صلاة · نسخة 4.44</span>
     <span><a href="#download">تحميل</a> · <a href="#install">التثبيت</a> · <a href="#privacy">الخصوصية</a></span>
   </div>
 </footer>
